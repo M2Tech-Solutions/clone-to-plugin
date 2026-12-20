@@ -8,7 +8,11 @@ Contract: clones stay local — never published to the marketplace, never served
 
 ## Phase A — clone
 
-Check the dependency first: `ob-plugin-clone-to-plugin-connect status --slug <any-valid-slug>` reports `cloneDependency`. If false, tell the user the Perfect Web Clone plugin must be installed first and stop — no partial work. Otherwise load the perfect-web-clone skill and run the full flow for the target URL to a terminal state (`ready_for_user_review` or `failed_with_residuals`). On failure: report the residuals and stop. Keep the sandbox path — Phase B needs `<sandbox>/dist`.
+Check the dependency first: `ob-plugin-clone-to-plugin-connect status --slug <any-valid-slug>` reports `cloneDependency`.
+
+If it is `false`: ask the user with a decision card — `ob-ask confirm --session <your session id> --title "Installer Perfect Web Clone ?" --message "Pour cloner la page avec le harnais mesuré, le plugin Perfect Web Clone doit être installé (gratuit, aucune configuration). L'installer maintenant depuis le marketplace ?" --recommended 1` — then wait for the decision. On approval: `ob-plugin install perfect-web-clone --yes`, re-run the status check, require `cloneDependency:true`, and continue below. On deny/expiry: report plainly that the clone flow needs Perfect Web Clone and stop — no partial work. In scheduled/batch runs (no decision cards allowed): skip the ask, report the missing dependency, and stop.
+
+Otherwise load the perfect-web-clone skill and run the full flow for the target URL to a terminal state (`ready_for_user_review` or `failed_with_residuals`). On failure: report the residuals and stop. Keep the sandbox path — Phase B needs `<sandbox>/dist`.
 
 ## Phase B — connect
 

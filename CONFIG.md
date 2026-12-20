@@ -10,7 +10,7 @@ Verify:
 
     ob-plugin-clone-to-plugin-connect status --slug example-com-app
 
-`cloneDependency:"ok"` and `installed:true/false` in one JSON line.
+`cloneDependency:true/false` and `installed:true/false` in one JSON line.
 
 ## Where generated apps land
 
@@ -18,6 +18,6 @@ Each wrapped clone becomes a plugin checkout under `~/plugins-create/<slug>/`, i
 
 ## Troubleshooting
 
-- `cloneDependency` missing → install the Perfect Web Clone plugin, then retry.
+- `cloneDependency:false` → the Clone Connector persona offers to install Perfect Web Clone from the marketplace (one decision card); approve once and the flow continues automatically. Manually: `ob-plugin install perfect-web-clone --yes`, then retry.
 - Generated app fails validation → read the `validate` field in the tool's JSON output; the line names the file and fix.
 - Page server does not start → the `detail` field carries the tail of the boot output; disk space and Node availability are the usual causes.

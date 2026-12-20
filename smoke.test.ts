@@ -88,6 +88,8 @@ describe("plugin smoke", () => {
     expect(skillBody).toContain("ob-plugin-clone-to-plugin-connect")
     expect(skillBody).toContain("perfect-web-clone")
     expect(skillBody).toContain("plugin-creator")
+    expect(skillBody).toContain("ob-ask confirm")
+    expect(skillBody).toContain("ob-plugin install perfect-web-clone --yes")
     expect(skillBody).toContain("ready_for_user_review")
     expect(skillBody.split("\n").length).toBeLessThan(60)
   })
